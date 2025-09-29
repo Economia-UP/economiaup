@@ -1,0 +1,22 @@
+logo_image: '/images/logo.svg' # You can add own logo. For example '/images/logo.png'.
+
+menu__settings:
+  menu__items:
+    - title: 'Home'
+      url: '/'
+    - title: 'Recursos'
+      url: '/recursos/'
+    - title: 'Skope'
+      submenu:
+      - url: '/skope/monetario/'
+        title: 'Análisis Monetario'
+      - url: '/skope/produccion/'
+        title: 'Análisis de Producción'
+      - url: '/skope/laboral/'
+        title: 'Análisis Laboral'
+      - url: '/skope/blog/'
+        title: 'Blog'
+    - title: 'Merkatus'
+      url: '/merkatus/'
+    - title: 'Investigación'
+      url: '/investigacion/'

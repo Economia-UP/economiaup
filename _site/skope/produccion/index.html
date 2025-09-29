@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Análisis de Producción</title>
+  <meta name='description' content='Monitoreo del sector real de la economía y análisis de productividad.'>
+
+  <link rel="canonical" href="http://localhost:4000/skope/produccion/">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Análisis de Producción – EconomiaUP">
+  <meta name="twitter:description" content="Monitoreo del sector real de la economía y análisis de productividad.">
+  <meta name="twitter:image:src" content="http://localhost:4000/images/skope-produccion-header.jpg">
+
+  <!-- Facebook OpenGraph -->
+  <meta property="og:title" content="Análisis de Producción – EconomiaUP">
+  <meta property="og:description" content="Monitoreo del sector real de la economía y análisis de productividad.">
+  <meta property="og:image" content="http://localhost:4000/images/skope-produccion-header.jpg">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+  <!-- Ionicons -->
+  <link href="https://unpkg.com/ionicons@4.5.10-0/dist/css/ionicons.min.css" rel="stylesheet">
+
+  <!-- MathJax -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+        processEnvironments: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script async src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <link rel="stylesheet" href="/assets/main.css">
+</head>
+
+<body>
+
+    
+
+    <!-- begin header -->
+<header class="c-header">
+  <div class="container">
+    <div class="row">
+      <div class="c-header__inner">
+
+        <div class="logo">
+          <a class="logo__link" href="/">
+          
+            <img class="logo__image" src="/images/logo.svg" alt="EconomiaUP">
+          
+          </a>
+        </div>
+
+        <nav class="main-nav">
+          <div class="main-nav__box">
+
+            <div class="nav__icon-close">
+              <i class="ion ion-md-close"></i>
+            </div>
+
+            <div class="nav__title">Menu</div>
+
+              <ul class="nav__list list-reset">
+
+              
+                
+                <li class="nav__item">
+                  <a href="/" class="nav__link">Home</a>
+                </li>
+                
+              
+                
+                <li class="nav__item">
+                  <a href="/recursos/" class="nav__link">Recursos</a>
+                </li>
+                
+              
+                
+                <li class="nav__item dropdown">
+                  <span class="nav__link dropdown-toggle">Skope <i class="ion ion-ios-arrow-down arrow-down"></i></span>
+                  <div class="dropdown-menu">
+                    
+                      <a href="/skope/monetario/" class="nav__link">Análisis Monetario</a>
+                    
+                      <a href="/skope/produccion/" class="nav__link active-link">Análisis de Producción</a>
+                    
+                      <a href="/skope/laboral/" class="nav__link">Análisis Laboral</a>
+                    
+                      <a href="/skope/blog/" class="nav__link">Blog</a>
+                    
+                  </div>
+                </li>
+
+                
+              
+                
+                <li class="nav__item">
+                  <a href="/merkatus/" class="nav__link">Merkatus</a>
+                </li>
+                
+              
+                
+                <li class="nav__item">
+                  <a href="/investigacion/" class="nav__link">Investigación</a>
+                </li>
+                
+              
+
+            </ul>
+          </div>
+
+          <!--bookshop-live meta(version="3.9.0" baseurl="" title="economiaup.com") -->
+<!--bookshop-live name(social-link.jekyll.html) params() context() -->
+
+<div class="social">
+  <ul class="social__list list-reset">
+    
+    <li class="social__item">
+      <a class="social__link" href="https://twitter.com" target="_blank" rel="noopener" aria-label="twitter icon"><i class="ion ion-logo-twitter"></i></a>
+    </li>
+    
+    <li class="social__item">
+      <a class="social__link" href="https://github.com" target="_blank" rel="noopener" aria-label="github icon"><i class="ion ion-logo-github"></i></a>
+    </li>
+    
+    <li class="social__item">
+      <a class="social__link" href="https://pinterest.com" target="_blank" rel="noopener" aria-label="pinterest icon"><i class="ion ion-logo-pinterest"></i></a>
+    </li>
+    
+    <li class="social__item">
+      <a class="social__link" href="https://youtube.com" target="_blank" rel="noopener" aria-label="youtube icon"><i class="ion ion-logo-youtube"></i></a>
+    </li>
+    
+  </ul>
+</div>
+
+<!--bookshop-live end-->
+        </nav>
+
+        <div class="nav-button">
+          <i class="nav__icon nav__icon-menu ion ion-md-menu"></i>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</header>
+<!-- end header -->
+
+    <div class="container">
+
+  <!--bookshop-live meta(version="3.9.0" baseurl="" title="economiaup.com") -->
+<!--bookshop-live name(page-heading/page-heading.jekyll.html) params(title=page.title description=page.subtitle) context() -->
+
+<div class="container">
+  <div class="c-page-heading">
+    <h1 class="c-page-heading__title">Análisis de Producción</h1>
+    
+      <p class="c-page-heading__description">Skope - Observatorio Económico</p>
+    
+  </div>
+</div>
+<!--bookshop-live end-->
+  
+    
+    <!--bookshop-live meta(version="3.9.0" baseurl="" title="economiaup.com") -->
+<!--bookshop-live name(page-image/page-image.jekyll.html) params(image=page_image) context() -->
+
+<div class="container">
+  <div class="row">
+    <div class="col col-12">
+      <div class="c-page-image animate">
+        <img loading="lazy" src="/images/skope-produccion-header.jpg" alt="">
+      </div>
+    </div>
+  </div>
+</div>
+<!--bookshop-live end-->
+  
+
+  <div class="page animate">
+    <h1 id="análisis-de-producción">Análisis de Producción</h1>
+
+<h2 id="indicadores-del-sector-real">Indicadores del Sector Real</h2>
+
+<div class="indicators-grid">
+  <div class="indicator-card">
+    <h4>Crecimiento PIB (Anual)</h4>
+    <div class="indicator-value" id="gdp-growth">--</div>
+    <div class="indicator-change" id="gdp-change">--</div>
+  </div>
+
+  <div class="indicator-card">
+    <h4>Producción Industrial</h4>
+    <div class="indicator-value" id="industrial-production">--</div>
+    <div class="indicator-change" id="industrial-change">--</div>
+  </div>
+
+  <div class="indicator-card">
+    <h4>Índice de Productividad</h4>
+    <div class="indicator-value" id="productivity-index">--</div>
+    <div class="indicator-change" id="productivity-change">--</div>
+  </div>
+</div>
+
+<h2 id="análisis-sectoriales">Análisis Sectoriales</h2>
+
+<h2 id="análisis-de-productividad">Análisis de Productividad</h2>
+
+<div class="data-container">
+  <div id="productivity-chart" class="chart-container">
+    <p><em>Evolución de la productividad total de factores (datos dinámicos)</em></p>
+  </div>
+
+  <div id="sectoral-gdp-chart" class="chart-container">
+    <p><em>Contribución sectorial al PIB (datos dinámicos)</em></p>
+  </div>
+</div>
+
+<h2 id="sectores-clave">Sectores Clave</h2>
+
+<h3 id="manufactura">Manufactura</h3>
+<ul>
+  <li>Análisis de la producción manufacturera</li>
+  <li>Índices de utilización de capacidad instalada</li>
+  <li>Exportaciones manufactureras</li>
+</ul>
+
+<h3 id="servicios">Servicios</h3>
+<ul>
+  <li>Sector servicios y su contribución al PIB</li>
+  <li>Productividad en servicios</li>
+  <li>Innovación en servicios digitales</li>
+</ul>
+
+<h3 id="agricultura">Agricultura</h3>
+<ul>
+  <li>Producción agrícola y estacionalidad</li>
+  <li>Impacto climático en la producción</li>
+  <li>Seguridad alimentaria</li>
+</ul>
+
+<h2 id="metodología-de-análisis">Metodología de Análisis</h2>
+
+<h3 id="función-de-producción-cobb-douglas">Función de Producción Cobb-Douglas</h3>
+
+<p>Utilizamos la función de producción estándar para analizar el crecimiento:</p>
+
+\[Y_t = A_t K_t^\alpha L_t^{1-\alpha}\]
+
+<p>Donde:</p>
+<ul>
+  <li>$Y_t$ es el producto agregado</li>
+  <li>$A_t$ es la productividad total de factores</li>
+  <li>$K_t$ es el stock de capital</li>
+  <li>$L_t$ es el factor trabajo</li>
+  <li>$\alpha$ es la elasticidad del producto respecto al capital</li>
+</ul>
+
+<h3 id="descomposición-del-crecimiento">Descomposición del Crecimiento</h3>
+
+<p>El crecimiento del PIB se descompone en:</p>
+
+\[\dot{Y} = \dot{A} + \alpha \dot{K} + (1-\alpha) \dot{L}\]
+
+<h3 id="análisis-de-ciclos-económicos">Análisis de Ciclos Económicos</h3>
+
+<p>Aplicamos el filtro Hodrick-Prescott para separar tendencia y ciclo:</p>
+
+\[\min_{\tau} \sum_{t=1}^T (y_t - \tau_t)^2 + \lambda \sum_{t=2}^{T-1} [(\tau_{t+1} - \tau_t) - (\tau_t - \tau_{t-1})]^2\]
+
+<hr />
+
+<p><em>Última actualización: September 28, 2025</em></p>
+
+  </div>
+
+</div>
+
+    <!--
+        Bookshop components are accessed using the bookshop tag,
+        using the same syntax as the standard Jekyll include tag.
+    -->
+    <!--bookshop-live meta(version="3.9.0" baseurl="" title="economiaup.com") -->
+<!--bookshop-live name(page.jekyll.html) params(content_blocks=page.content_blocks page_theme=page.page_theme) context() -->
+
+<!--bookshop-live end-->
+
+    <div class="top" title="Top"><i class="ion ion-ios-arrow-up"></i></div>
+
+    <!-- begin footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col col-12">
+
+        <!--bookshop-live meta(version="3.9.0" baseurl="" title="economiaup.com") -->
+<!--bookshop-live name(social-link.jekyll.html) params() context() -->
+
+<div class="social">
+  <ul class="social__list list-reset">
+    
+    <li class="social__item">
+      <a class="social__link" href="https://twitter.com" target="_blank" rel="noopener" aria-label="twitter icon"><i class="ion ion-logo-twitter"></i></a>
+    </li>
+    
+    <li class="social__item">
+      <a class="social__link" href="https://github.com" target="_blank" rel="noopener" aria-label="github icon"><i class="ion ion-logo-github"></i></a>
+    </li>
+    
+    <li class="social__item">
+      <a class="social__link" href="https://pinterest.com" target="_blank" rel="noopener" aria-label="pinterest icon"><i class="ion ion-logo-pinterest"></i></a>
+    </li>
+    
+    <li class="social__item">
+      <a class="social__link" href="https://youtube.com" target="_blank" rel="noopener" aria-label="youtube icon"><i class="ion ion-logo-youtube"></i></a>
+    </li>
+    
+  </ul>
+</div>
+
+<!--bookshop-live end-->
+
+        <ul class="footer_nav list-reset">
+          
+          <li class="footer_nav__item">
+            <a href="/" class="footer_nav__link">Home</a>
+          </li>
+          
+          <li class="footer_nav__item">
+            <a href="/projects/" class="footer_nav__link">Projects</a>
+          </li>
+          
+          <li class="footer_nav__item">
+            <a href="/elements/" class="footer_nav__link">Elements</a>
+          </li>
+          
+          <li class="footer_nav__item">
+            <a href="/about/" class="footer_nav__link">About</a>
+          </li>
+          
+          <li class="footer_nav__item">
+            <a href="/blog/" class="footer_nav__link">Blog</a>
+          </li>
+          
+        </ul>
+
+        <div class="copyright"><p> 2025 &copy; <a href="/">EconomíaUP</a>. Template by <a href="https://cloudcannon.com/">CloudCannon</a>.</p></div>
+
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- end footer -->
+
+    <script src="/js/scripts.js"></script>
+    <script src="/js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Evaluación de la Efectividad de la Política Monetaria en México: Un Análisis Empírico</title>
+  <meta name='description' content='Plataforma de investigación económica y análisis de datos'>
+
+  <link rel="canonical" href="http://localhost:4000/blog/merkatus-politica-monetaria">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Evaluación de la Efectividad de la Política Monetaria en México: Un Análisis Empírico – EconomiaUP">
+  <meta name="twitter:description" content="Este estudio evalúa la efectividad de los instrumentos de política monetaria implementados por Banco de México durante el período 2018-2023, utilizando metodologías de vectores autorregresivos estructurales.">
+  <meta name="twitter:image:src" content="http://localhost:4000/images/merkatus-politica-monetaria.jpg">
+
+  <!-- Facebook OpenGraph -->
+  <meta property="og:title" content="Evaluación de la Efectividad de la Política Monetaria en México: Un Análisis Empírico – EconomiaUP">
+  <meta property="og:description" content="Este estudio evalúa la efectividad de los instrumentos de política monetaria implementados por Banco de México durante el período 2018-2023, utilizando metodologías de vectores autorregresivos estructurales.">
+  <meta property="og:image" content="http://localhost:4000/images/merkatus-politica-monetaria.jpg">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+  <!-- Ionicons -->
+  <link href="https://unpkg.com/ionicons@4.5.10-0/dist/css/ionicons.min.css" rel="stylesheet">
+
+  <!-- MathJax -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+        processEnvironments: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script async src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <link rel="stylesheet" href="/assets/main.css">
+</head>
+
+<body>
+
+    
+
+    <!-- begin header -->
+<header class="c-header">
+  <div class="container">
+    <div class="row">
+      <div class="c-header__inner">
+
+        <div class="logo">
+          <a class="logo__link" href="/">
+          
+            <img class="logo__image" src="/images/logo.svg" alt="EconomiaUP">
+          
+          </a>
+        </div>
+
+        <nav class="main-nav">
+          <div class="main-nav__box">
+
+            <div class="nav__icon-close">
+              <i class="ion ion-md-close"></i>
+            </div>
+
+            <div class="nav__title">Menu</div>
+
+              <ul class="nav__list list-reset">
+
+              
+                
+                <li class="nav__item">
+                  <a href="/" class="nav__link">Home</a>
+                </li>
+                
+              
+                
+                <li class="nav__item">
+                  <a href="/recursos/" class="nav__link">Recursos</a>
+                </li>
+                
+              
+                
+                <li class="nav__item dropdown">
+                  <span class="nav__link dropdown-toggle">Skope <i class="ion ion-ios-arrow-down arrow-down"></i></span>
+                  <div class="dropdown-menu">
+                    
+                      <a href="/skope/monetario/" class="nav__link">Análisis Monetario</a>
+                    
+                      <a href="/skope/produccion/" class="nav__link">Análisis de Producción</a>
+                    
+                      <a href="/skope/laboral/" class="nav__link">Análisis Laboral</a>
+                    
+                      <a href="/skope/blog/" class="nav__link">Blog</a>
+                    
+                  </div>
+                </li>
+
+                
+              
+                
+                <li class="nav__item">
+                  <a href="/merkatus/" class="nav__link">Merkatus</a>
+                </li>
+                
+              
+                
+                <li class="nav__item">
+                  <a href="/investigacion/" class="nav__link">Investigación</a>
+                </li>
+                
+              
+
+            </ul>
+          </div>
+
+          <!--bookshop-live meta(version="3.9.0" baseurl="" title="economiaup.com") -->
+<!--bookshop-live name(social-link.jekyll.html) params() context() -->
+
+<div class="social">
+  <ul class="social__list list-reset">
+    
+    <li class="social__item">
+      <a class="social__link" href="https://twitter.com" target="_blank" rel="noopener" aria-label="twitter icon"><i class="ion ion-logo-twitter"></i></a>
+    </li>
+    
+    <li class="social__item">
+      <a class="social__link" href="https://github.com" target="_blank" rel="noopener" aria-label="github icon"><i class="ion ion-logo-github"></i></a>
+    </li>
+    
+    <li class="social__item">
+      <a class="social__link" href="https://pinterest.com" target="_blank" rel="noopener" aria-label="pinterest icon"><i class="ion ion-logo-pinterest"></i></a>
+    </li>
+    
+    <li class="social__item">
+      <a class="social__link" href="https://youtube.com" target="_blank" rel="noopener" aria-label="youtube icon"><i class="ion ion-logo-youtube"></i></a>
+    </li>
+    
+  </ul>
+</div>
+
+<!--bookshop-live end-->
+        </nav>
+
+        <div class="nav-button">
+          <i class="nav__icon nav__icon-menu ion ion-md-menu"></i>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</header>
+<!-- end header -->
+
+    <div class="post-top">
+  <div class="container">
+    <div class="row">
+
+      
+      <div class="col col-6 col-d-12">
+        <div class="post-image">
+          <img loading="lazy" src="/images/merkatus-politica-monetaria.jpg" alt="Evaluación de la Efectividad de la Política Monetaria en México: Un Análisis Empírico">
+        </div>
+      </div>
+      
+
+      <div class="col col-6 col-d-12">
+        <div class="post__info">
+
+          
+          <div class="post-tags">
+            
+              <a href="/tag/merkatus" class="post-tags__tag">merkatus</a>
+            
+              <a href="/tag/política monetaria" class="post-tags__tag">política monetaria</a>
+            
+              <a href="/tag/banxico" class="post-tags__tag">banxico</a>
+            
+              <a href="/tag/investigación" class="post-tags__tag">investigación</a>
+            
+          </div>
+          
+
+
+          <h1 class="post__title">Evaluación de la Efectividad de la Política Monetaria en México: Un Análisis Empírico</h1>
+
+          <div class="post__meta">
+            <div class="post__author-image">
+              <img loading="lazy" src="/images/avatar.jpg" alt="Vanessa Marley">
+            </div>
+
+            <div class="post__meta-bottom">
+              <div class="post__author">Vanessa Marley</div>
+              <time class="post__date" datetime="2024-01-20T05:15:00-06:00">20 Jan 2024</time>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- begin post -->
+<div class="container animate">
+
+  <article class="post">
+
+    <div class="post__content">
+      <h2 id="resumen">Resumen</h2>
+
+<p>Este artículo examina la efectividad de la política monetaria en México durante el período posterior a la crisis de 2008, con especial énfasis en los años 2018-2023. Utilizando un modelo de vectores autorregresivos estructurales (SVAR), se analiza la transmisión de los shocks de política monetaria hacia las variables macroeconómicas clave.</p>
+
+<h2 id="metodología">Metodología</h2>
+
+<h3 id="modelo-svar">Modelo SVAR</h3>
+
+<p>El modelo estructural empleado se basa en la identificación de Choleski con el siguiente ordenamiento:</p>
+
+\[Y_t = [PIB_t, \pi_t, r_t, e_t]'\]
+
+<p>Donde:</p>
+<ul>
+  <li>$PIB_t$: Producto Interno Bruto trimestral</li>
+  <li>$\pi_t$: Tasa de inflación anual</li>
+  <li>$r_t$: Tasa de interés de referencia</li>
+  <li>$e_t$: Tipo de cambio nominal</li>
+</ul>
+
+<h3 id="datos">Datos</h3>
+
+<p>Se utilizaron series trimestrales del período 2010Q1-2023Q4, obtenidas de:</p>
+<ul>
+  <li>Banco de México (Banxico)</li>
+  <li>Instituto Nacional de Estadística y Geografía (INEGI)</li>
+  <li>Secretaría de Hacienda y Crédito Público (SHCP)</li>
+</ul>
+
+<h2 id="resultados-principales">Resultados Principales</h2>
+
+<h3 id="1-funciones-de-impulso-respuesta">1. Funciones de Impulso-Respuesta</h3>
+
+<p>Los resultados muestran que un shock contractivo de política monetaria de 100 puntos base genera:</p>
+
+<ul>
+  <li><strong>Reducción del PIB</strong>: -0.8% en el primer trimestre, con efecto máximo de -1.2% en el quinto trimestre</li>
+  <li><strong>Disminución de la inflación</strong>: -0.3 puntos porcentuales después de 6 trimestres</li>
+  <li><strong>Apreciación cambiaria</strong>: 2.1% en el primer trimestre</li>
+</ul>
+
+<h3 id="2-descomposición-de-varianza">2. Descomposición de Varianza</h3>
+
+<p>La política monetaria explica aproximadamente:</p>
+<ul>
+  <li>15% de la variabilidad del PIB</li>
+  <li>28% de la variabilidad de la inflación</li>
+  <li>45% de la variabilidad del tipo de cambio</li>
+</ul>
+
+<h2 id="implicaciones-de-política">Implicaciones de Política</h2>
+
+<ol>
+  <li><strong>Efectividad de la transmisión</strong>: El canal de tasas de interés mantiene su relevancia en la economía mexicana</li>
+  <li><strong>Rezagos de política</strong>: Los efectos sobre precios se materializan con mayor rezago que sobre actividad económica</li>
+  <li><strong>Canal cambiario</strong>: Permanece como mecanismo importante de transmisión</li>
+</ol>
+
+<h2 id="conclusiones">Conclusiones</h2>
+
+<p>La política monetaria en México ha mostrado efectividad en el cumplimiento de sus objetivos, aunque con heterogeneidad temporal en su transmisión. Los resultados sugieren que el esquema de objetivos de inflación ha contribuido a estabilizar las expectativas inflacionarias.</p>
+
+<h2 id="referencias">Referencias</h2>
+
+<ol>
+  <li>Banco de México (2023). <em>Informe Trimestral</em>. México: Banxico.</li>
+  <li>Christiano, L., Eichenbaum, M., &amp; Evans, C. (1999). Monetary policy shocks: What have we learned and to what end? <em>Journal of Economic Literature</em>, 37(2), 65-119.</li>
+  <li>Ramos-Francia, M., &amp; Torres, A. (2008). Inflation dynamics in Mexico. <em>Contemporary Economic Policy</em>, 26(3), 370-385.</li>
+</ol>
+
+<hr />
+
+<p><strong>Cómo citar este artículo:</strong>
+González, M. (2024). Evaluación de la Efectividad de la Política Monetaria en México: Un Análisis Empírico. <em>Merkatus - Revista Académica de Economía</em>, 1(1), 23-45.</p>
+
+<p><strong>Información del autor:</strong>
+Dra. María González es profesora titular del Departamento de Economía en la UNAM y especialista en macroeconomía y política monetaria.</p>
+
+    </div>
+
+    <div class="post__share">
+  <div class="share__head">
+    <div class="share__title">Share this Post</div>
+  </div>
+  <ul class="share__list list-reset">
+    <li class="share__item">
+      <a class="share__link share__twitter"
+        href="https://twitter.com/intent/tweet?text=Evaluaci%C3%B3n%20de%20la%20Efectividad%20de%20la%20Pol%C3%ADtica%20Monetaria%20en%20M%C3%A9xico:%20Un%20An%C3%A1lisis%20Emp%C3%ADrico&url=http://localhost:4000/blog/merkatus-politica-monetaria"
+        onclick="window.open(this.href, 'pop-up', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;"
+        title="Share on Twitter" rel="nofollow"><i class="ion ion-logo-twitter"></i></a>
+    </li>
+    <li class="share__item">
+      <a class="share__link share__facebook"
+        href="https://www.facebook.com/sharer/sharer.php?u=http://localhost:4000/blog/merkatus-politica-monetaria"
+        onclick="window.open(this.href, 'pop-up', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;"
+        title="Share on Facebook" rel="nofollow"><i class="ion ion-logo-facebook"></i></a>
+    </li>
+    <li class="share__item">
+      <a class="share__link share__pinterest"
+        href="http://pinterest.com/pin/create/button/?url=http://localhost:4000/blog/merkatus-politica-monetaria&amp;media=http://localhost:4000/images/merkatus-politica-monetaria.jpg&amp;description=Evaluaci%C3%B3n%20de%20la%20Efectividad%20de%20la%20Pol%C3%ADtica%20Monetaria%20en%20M%C3%A9xico:%20Un%20An%C3%A1lisis%20Emp%C3%ADrico"
+        onclick="window.open(this.href, 'pop-up', 'left=20,top=20,width=900,height=500,toolbar=1,resizable=0'); return false;"
+        title="Share on Pinterest" rel="nofollow"><i class="ion ion-logo-pinterest"></i></a>
+    </li>
+    <li class="share__item">
+      <a class="share__link share__linkedin"
+        href="https://www.linkedin.com/shareArticle?mini=true&url=http://localhost:4000/blog/merkatus-politica-monetaria&title=Evaluaci%C3%B3n%20de%20la%20Efectividad%20de%20la%20Pol%C3%ADtica%20Monetaria%20en%20M%C3%A9xico:%20Un%20An%C3%A1lisis%20Emp%C3%ADrico&summary=&source=economiaup.com"
+        onclick="window.open(this.href, 'pop-up', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;"
+        title="Share on LinkedIn" rel="nofollow"><i class="ion ion-logo-linkedin"></i></a>
+    </li>
+  </ul>
+</div>
+
+  </article>
+</div>
+<!-- end post -->
+
+<div class="container">
+  <div class="row">
+    <div class="col col-10 col-d-12 push-d-0 push-1">
+      <div class="post__navigation animate">
+  
+  <a class="post__prev" href="/blog/skope-inflacion-mensual">
+    <div class="prev__image">
+      <img loading="lazy" src="/images/skope-inflacion.jpg" alt="Evaluación de la Efectividad de la Política Monetaria en México: Un Análisis Empírico">
+    </div>
+    <div class="prev__box">
+      <span class="post__nav post__nav__prev">Prev post</span>
+      <h2 class="post__nav__title">Comunicado: Actualización de Indicadores de Inflación</h2>
+    </div>
+  </a>
+  
+
+  
+  <a class="post__next" href="/blog/skope-mercado-laboral">
+    <div class="next__box">
+      <span class="post__nav post__nav__next">Next post</span>
+      <h2 class="post__nav__title">Análisis Flash: Indicadores del Mercado Laboral Enero 2024</h2>
+    </div>
+    <div class="next__image">
+      <img loading="lazy" src="/images/skope-empleo.jpg" alt="Evaluación de la Efectividad de la Política Monetaria en México: Un Análisis Empírico">
+    </div>
+  </a>
+  
+</div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+<!-- begin related posts -->
+<div class="container">
+  <section class="related-posts  animate">
+    <div class="row">
+      <div class="col col-12">
+        <div class="container__inner">
+          <div class="section__info">
+            <div class="section__head">
+              <h2 class="section__title">You may also like</h2>
+              <a class="section__link" href="/blog">
+                
+                
+                  
+                    <a href="/tags#merkatus" class="section__link related-tag">See all<span> merkatus</span> <i class="ion ion-md-arrow-forward"></i></a>
+                  
+                
+                  
+                
+                  
+                
+                  
+                
+              
+              </a>
+            </div>
+          </div>
+          <div class="row">
+
+          
+            
+            
+      
+            
+      
+            
+            
+            
+            
+      
+            
+      
+            
+            
+            
+            
+      
+            
+      
+            
+            
+            
+            
+      
+            
+      
+            
+            
+            
+            
+      
+            
+      
+            
+            
+            
+            
+      
+            
+      
+            
+            
+            
+            
+      
+            
+      
+            
+            
+            
+            
+      
+            
+      
+            
+            
+            
+            
+      
+            
+      
+            
+            
+            
+            
+      
+            
+      
+            
+            
+            
+            
+      
+            
+      
+            
+            
+            
+            
+      
+            
+      
+            
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- end related posts -->
+
+
+
+
+<!--bookshop-live meta(version="3.9.0" baseurl="" title="economiaup.com") -->
+<!--bookshop-live name(newsletter/newsletter.jekyll.html) params(newsletter_title=site.data.newsletter.newsletter_title
+  newsletter_description=site.data.newsletter.newsletter_description
+  newsletter_identifier=site.data.newsletter.newsletter_identifier
+  newsletter_button=site.data.newsletter.newsletter_button) context() -->
+<!-- begin subscribe -->
+
+<section class="c-subscribe section">
+  <div class="container">
+    <div class="row">
+      <div class="col col-12">
+
+        <div class="c-subscribe__inner">
+          <div class="c-subscribe__info">
+            <h3 class="c-subscribe__title">Join my mailing list</h3>
+            <div class="c-subscribe__subtitle">
+              <span id="ityped"></span>
+            </div>
+          </div>
+
+          <form class="c-subscribe__form validate" action="//frnla.us6.list-manage.com/subscribe/post?u=6314d69a3f315af7ce3fb00a0&amp;id=3038727cc3"
+            method="POST" id="membedded-subscribe-form" name="membedded-subscribe-form" target="_blank" novalidate>
+            <label class="screen-reader-text" for="mce-EMAIL">Email address</label>
+            <input class="c-subscribe__form-email required email" id="mce-EMAIL" type="text" name="EMAIL" placeholder="Your email address">
+            <button class="c-button c-button--primary c-button--large" id="membedded-subscribe" type="submit" name="subscribe">Subscribe</button>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- end subscribe -->
+
+<script>
+  var itype_text = ['Get inspiration, updates and, cool stuff!'];
+</script>
+<!--bookshop-live end-->
+
+    <!--
+        Bookshop components are accessed using the bookshop tag,
+        using the same syntax as the standard Jekyll include tag.
+    -->
+    <!--bookshop-live meta(version="3.9.0" baseurl="" title="economiaup.com") -->
+<!--bookshop-live name(page.jekyll.html) params(content_blocks=page.content_blocks page_theme=page.page_theme) context() -->
+
+<!--bookshop-live end-->
+
+    <div class="top" title="Top"><i class="ion ion-ios-arrow-up"></i></div>
+
+    <!-- begin footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col col-12">
+
+        <!--bookshop-live meta(version="3.9.0" baseurl="" title="economiaup.com") -->
+<!--bookshop-live name(social-link.jekyll.html) params() context() -->
+
+<div class="social">
+  <ul class="social__list list-reset">
+    
+    <li class="social__item">
+      <a class="social__link" href="https://twitter.com" target="_blank" rel="noopener" aria-label="twitter icon"><i class="ion ion-logo-twitter"></i></a>
+    </li>
+    
+    <li class="social__item">
+      <a class="social__link" href="https://github.com" target="_blank" rel="noopener" aria-label="github icon"><i class="ion ion-logo-github"></i></a>
+    </li>
+    
+    <li class="social__item">
+      <a class="social__link" href="https://pinterest.com" target="_blank" rel="noopener" aria-label="pinterest icon"><i class="ion ion-logo-pinterest"></i></a>
+    </li>
+    
+    <li class="social__item">
+      <a class="social__link" href="https://youtube.com" target="_blank" rel="noopener" aria-label="youtube icon"><i class="ion ion-logo-youtube"></i></a>
+    </li>
+    
+  </ul>
+</div>
+
+<!--bookshop-live end-->
+
+        <ul class="footer_nav list-reset">
+          
+          <li class="footer_nav__item">
+            <a href="/" class="footer_nav__link">Home</a>
+          </li>
+          
+          <li class="footer_nav__item">
+            <a href="/projects/" class="footer_nav__link">Projects</a>
+          </li>
+          
+          <li class="footer_nav__item">
+            <a href="/elements/" class="footer_nav__link">Elements</a>
+          </li>
+          
+          <li class="footer_nav__item">
+            <a href="/about/" class="footer_nav__link">About</a>
+          </li>
+          
+          <li class="footer_nav__item">
+            <a href="/blog/" class="footer_nav__link">Blog</a>
+          </li>
+          
+        </ul>
+
+        <div class="copyright"><p> 2025 &copy; <a href="/">EconomíaUP</a>. Template by <a href="https://cloudcannon.com/">CloudCannon</a>.</p></div>
+
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- end footer -->
+
+    <script src="/js/scripts.js"></script>
+    <script src="/js/common.js"></script>
+</body>
+</html>
